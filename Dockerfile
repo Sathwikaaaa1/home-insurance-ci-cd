@@ -10,10 +10,21 @@ COPY . .
 #copies all project files
 ENV PYTHONUNBUFFERED=1
 #ensures python prints logs in docker logs
-EXPOSE 5000
+EXPOSE 8000
+
+# Test / build stage (used by CI and wheel-building)
+FROM python:3.11-slim AS test
+
+WORKDIR /app
+
+COPY requirements.txt requirements-dev.txt ./
+RUN pip install --no-cache-dir -r requirements.txt -r requirements-dev.txt
+
+COPY . .
 
 #Flask app
 #CMD ["flask", "--app", "insurance.flask_app", "run", "--host=0.0.0.0", "--port=5000"]
 
 #FastAPI app
+ENV PYTHONUNBUFFERED=1
 CMD ["uvicorn", "insurance.fastapi_app:app", "--host", "0.0.0.0", "--port", "8000"]
