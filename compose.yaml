@@ -1,0 +1,24 @@
+#name (project name) : if you give - it's better else it will take folder name as name 
+services:
+  fastapi:
+    image: hi_insurance:1
+    build: .
+    container_name: home_insurance_fastapi
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      DATABASE_URL: mysql+pymysql://${DB_USER}:${DB_PASSWORD}@mysql:${MYSQL_PORT}/${MYSQL_DATABASE}
+    networks:
+      - dataeng-databases_default
+    volumes:
+    #mycomposevol is local one - /addone/storage is on the docker
+      - mycomposevol:/addon/storage
+      - myextvol:/exvol
+
+networks:
+  dataeng-databases_default:
+    external: true
+volumes:
+  mycomposevol:
+  myextvol:
+    external: true
