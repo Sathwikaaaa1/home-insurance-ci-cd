@@ -42,7 +42,8 @@ jobs:
           docker run --rm -v "$PWD/dist:/wheels:ro" "$IMAGE" sh -ec '
             cd /tmp
             python -m venv clean
-            clean/bin/pip install --no-index --find-links=/wheels home-insurance pytest
+            clean/bin/pip install --no-index --find-links=/wheels home-insurance
+            clean/bin/pip install pytest
             cp -r /app/tests .
             clean/bin/python -m pytest -v
           '
