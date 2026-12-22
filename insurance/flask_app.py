@@ -6,9 +6,11 @@ from insurance.repositories import RegistrationRepository
 from insurance.routes import registration_bp
 from insurance.services import RegistrationService
 
-def create_app(database_url: str | None = None) -> Flask:
+def create_app(database_url: str | None = None, session_factory = None,) -> Flask:
+    #lets us pass whichever database is required
     app = Flask(__name__)
-    session_factory = get_session_factory(database_url)
+    if session_factory is None:
+        session_factory = get_session_factory(database_url)
 
     @app.before_request
     def start_request():
